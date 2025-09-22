@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="img/flowers.png" type="image/x-icon">
+    <title>Flowers</title>
+</head>
+
+<body>
+
+  <!-- LOGIN -->
+<div id="login" style="text-align:center; margin-top: 20%;">
+  <h2>✨ Fecha en la que nos conocimos ✨</h2>
+  <input type="text" id="password" placeholder="DD/MM/AAAA">
+  <button onclick="checkPassword()">Entrar</button>
+  <p id="error" style="color:red; display:none;">❌ Fecha incorrecta, inténtalo otra vez</p>
+</div>
+
+<!-- CONTENIDO (oculto al inicio) -->
+<div id="contenido" style="display:none;">
+
+    <div class="greetings">
+        <span>A</span>
+        <span>L</span>
+        <span>E</span>
+        <span>X</span>
+        <span>A</span>
+    </div>
+    <div class="description">
+        <span>Esto Es para Ti Con Todo Mi AMOR</span>
+    </div>
+    <div class="button">
+        <button class="botones">
+            <a href="flower.html" style="color: #fff;">CLICK AQUÍ</a>
+        </button>
+    </div>
+    <audio id="musica" loop>
+  <source src="tu-cancion.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const musica = document.getElementById("musica");
+  document.addEventListener("click", () => {
+    musica.play();
+  }, { once: true });
+</script>
+</div> <!-- cierra contenido -->
+
+<script>
+  function checkPassword() {
+    const clave = document.getElementById("password").value.trim();
+    if (clave === "30/1/2025") {
+      document.getElementById("login").style.display = "none";
+      document.getElementById("contenido").style.display = "block";
+    } else {
+      document.getElementById("error").style.display = "block";
+    }
+  }
+</script>
+
+
+</body>
+
+</html>
